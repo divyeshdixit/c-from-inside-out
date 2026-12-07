@@ -1,0 +1,19 @@
+$ gcc -std=c17 -Wall -Wextra -g main.c menu.c storage.c -o canteen
+$ gdb ./canteen
+
+(gdb) b menu_add
+Breakpoint 1 at 0x13a4: file menu.c, line 36.
+(gdb) r
+Breakpoint 1, menu_add (m=0x7fffffffdd10, name=0x555555556014 "Chai",
+                        price_paise=1250, stock=30) at menu.c:36
+36          if (m == NULL || name == NULL || strlen(name) == 0 ||
+(gdb) p m->count
+$1 = 0
+(gdb) p m->capacity
+$2 = 4
+(gdb) n
+40          if (m->count == m->capacity && !menu_grow(m)) {
+(gdb) bt
+#0  menu_add (m=0x7fffffffdd10, name=0x555555556014 "Chai", ...) at menu.c:40
+#1  0x00005555555552c8 in main () at main.c:34
+(gdb) q

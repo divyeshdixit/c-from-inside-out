@@ -1,4 +1,4 @@
-/* canteen_v14.c — Milestone 14: Dynamic Resizable Heap-Backed Menu */
+/* canteen_v14.c - Milestone 14: Dynamic Resizable Heap-Backed Menu */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

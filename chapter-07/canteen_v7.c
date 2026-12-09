@@ -1,4 +1,4 @@
-/* canteen_v7.c — Milestone 7: Diagnosed, Repaired, and Assertion-Verified */
+/* canteen_v7.c - Milestone 7: Diagnosed, Repaired, and Assertion-Verified */
 #include <stdio.h>
 #include <assert.h>
 #include "canteen_io.h"

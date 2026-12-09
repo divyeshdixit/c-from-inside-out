@@ -1,4 +1,4 @@
-/* KABIR'S SCALING NIGHTMARE — SEPARATELY NAMED VARIABLES */
+/* KABIR'S SCALING NIGHTMARE - SEPARATELY NAMED VARIABLES */
 int price1 = 1250;   /* Chai */
 int price2 = 1500;   /* Samosa */
 int price3 = 2500;   /* Vada Pav */

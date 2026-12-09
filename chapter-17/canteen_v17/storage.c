@@ -1,4 +1,4 @@
-/* storage.c — File I/O implementation for menu.txt and sales.txt */
+/* storage.c - File I/O implementation for menu.txt and sales.txt */
 #include "storage.h"
 #include <stdio.h>
 

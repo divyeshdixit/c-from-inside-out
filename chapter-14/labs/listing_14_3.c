@@ -1,4 +1,4 @@
-/* KABIR'S DEFECTIVE HEAP PROGRAM — Spot All Four Defects */
+/* KABIR'S DEFECTIVE HEAP PROGRAM - Spot All Four Defects */
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -10,14 +10,13 @@ typedef struct {
 
 int main(void)
 {
-    MenuItem *menu = malloc(2 * sizeof(MenuItem *));   /* Defect 1: sizeof pointer! */
-    /* Defect 2: Never checks if (menu == NULL)! */
+    MenuItem *menu = malloc(2 * sizeof(MenuItem *));
 
     menu[0].price_paise = 1250;
 
-    menu = realloc(menu, 4 * sizeof(MenuItem));        /* Defect 3: Overwrites menu! */
+    menu = realloc(menu, 4 * sizeof(MenuItem));
 
     free(menu);
-    printf("First price: %d\n", menu[0].price_paise);  /* Defect 4: Use-after-free! */
+    printf("First price: %d\n", menu[0].price_paise);
     return 0;
 }

@@ -1,4 +1,4 @@
-/* Inside menu.c — private helper hidden from all other .c files */
+/* Inside menu.c - private helper hidden from all other .c files */
 static int menu_grow(DynamicMenu *m)
 {
     int new_cap = m->capacity * 2;

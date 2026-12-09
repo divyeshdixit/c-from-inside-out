@@ -1,4 +1,4 @@
-/* canteen_v8.c — Milestone 8: Modular Functions for Price, Discount & Bill Printing */
+/* canteen_v8.c - Milestone 8: Modular Functions for Price, Discount & Bill Printing */
 #include <stdio.h>
 #include <assert.h>
 #include "canteen_io.h"

@@ -1,4 +1,4 @@
-/* hello.c — Chapter 1: Your First C17 Program */
+/* hello.c - Chapter 1: Your First C17 Program */
 #include <stdio.h>
 
 int main(void)

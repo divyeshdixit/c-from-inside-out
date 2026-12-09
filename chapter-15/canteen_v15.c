@@ -1,4 +1,4 @@
-/* canteen_v15.c — Milestone 15: Persistent Menu & Daily Sales Ledger */
+/* canteen_v15.c - Milestone 15: Persistent Menu & Daily Sales Ledger */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -124,7 +124,7 @@ int menu_load_file(DynamicMenu *m, const char *filename)
     }
     FILE *fp = fopen(filename, "r");
     if (fp == NULL) {
-        return 0;   /* File does not exist yet—caller can seed defaults */
+        return 0;   /* File does not exist yet-caller can seed defaults */
     }
     char line[128];
     while (fgets(line, sizeof(line), fp) != NULL) {
@@ -167,7 +167,7 @@ int main(void)
     if (menu_load_file(&menu, MENU_FILE) && menu.count > 0) {
         printf("[Loaded %d menu items from %s]\n", menu.count, MENU_FILE);
     } else {
-        printf("[No existing %s found—seeding default menu]\n", MENU_FILE);
+        printf("[No existing %s found; seeding default menu]\n", MENU_FILE);
         menu_add(&menu, "Chai",        1250, 30);
         menu_add(&menu, "Samosa",      1500, 20);
         menu_add(&menu, "Vada Pav",    2500, 15);

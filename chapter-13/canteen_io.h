@@ -1,4 +1,4 @@
-/* canteen_io.h — Safe bounded integer input helper (unlocked in Chapter 12) */
+/* canteen_io.h - Safe bounded integer input helper (unlocked in Chapter 12) */
 #ifndef CANTEEN_IO_H
 #define CANTEEN_IO_H
 

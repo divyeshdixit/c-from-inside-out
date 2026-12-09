@@ -1,4 +1,4 @@
-/* canteen_v2.c — Milestone 2: Remembering Item Price and Quantity */
+/* canteen_v2.c - Milestone 2: Remembering Item Price and Quantity */
 #include <stdio.h>
 
 int main(void)

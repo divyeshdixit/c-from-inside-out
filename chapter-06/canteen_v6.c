@@ -1,4 +1,4 @@
-/* canteen_v6.c — Milestone 6: Accept and Total Multiple Orders */
+/* canteen_v6.c - Milestone 6: Accept and Total Multiple Orders */
 #include <stdio.h>
 #include "canteen_io.h"
 

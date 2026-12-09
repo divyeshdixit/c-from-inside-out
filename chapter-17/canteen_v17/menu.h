@@ -1,4 +1,4 @@
-/* menu.h — Standard ISO C17 Include Guard Pattern */
+/* menu.h - Standard ISO C17 Include Guard Pattern */
 #ifndef MENU_H
 #define MENU_H
 

@@ -1,4 +1,4 @@
-/* canteen_v9.c — Milestone 9: Multi-Product Prices & Live Stock Tracker */
+/* canteen_v9.c - Milestone 9: Multi-Product Prices & Live Stock Tracker */
 #include <stdio.h>
 #include <assert.h>
 #include "canteen_io.h"

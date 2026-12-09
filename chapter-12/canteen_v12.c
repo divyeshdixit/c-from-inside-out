@@ -1,4 +1,4 @@
-/* canteen_v12.c — Milestone 12: Named Menu Items, Customer Names & Coupons */
+/* canteen_v12.c - Milestone 12: Named Menu Items, Customer Names & Coupons */
 #include <stdio.h>
 #include <string.h>
 #include <assert.h>

@@ -1,4 +1,4 @@
-/* storage.h — Public interface for persistent CSV menu & sales files */
+/* storage.h - Public interface for persistent CSV menu & sales files */
 #ifndef STORAGE_H
 #define STORAGE_H
 

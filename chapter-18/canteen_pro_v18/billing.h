@@ -1,4 +1,4 @@
-/* billing.h — Pure, unit-testable exact-paise billing calculations */
+/* billing.h - Pure, unit-testable exact-paise billing calculations */
 #ifndef BILLING_H
 #define BILLING_H
 

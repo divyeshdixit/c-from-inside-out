@@ -1,4 +1,4 @@
-/* canteen_v3.c — Milestone 3: Exact Order Total & Bill Split in Paise */
+/* canteen_v3.c - Milestone 3: Exact Order Total & Bill Split in Paise */
 #include <stdio.h>
 
 int main(void)

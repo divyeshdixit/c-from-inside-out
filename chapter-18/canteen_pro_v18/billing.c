@@ -1,4 +1,4 @@
-/* billing.c — Exact-paise billing implementation */
+/* billing.c - Exact-paise billing implementation */
 #include "billing.h"
 #include <limits.h>
 #include <string.h>
@@ -19,7 +19,7 @@ int billing_calculate(int unit_price_paise, int qty,
 
     if (coupon != NULL) {
         if (strcmp(coupon, "STUDENT10") == 0) {
-            discount = (subtotal * 10) / 100;
+            discount = subtotal / 10;   /* 10% off; dividing cannot overflow */
         } else if (strcmp(coupon, "CHAI5") == 0 && subtotal >= 2000) {
             discount = 500;
         }

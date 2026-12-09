@@ -2,6 +2,17 @@
 
 Official source code for **C: From the Inside Out (Portable ISO C17 Edition)** by Divyesh Dixit.
 
+**Repository:** <https://github.com/divyeshdixit/c-from-inside-out>
+
+## Getting the code
+
+Download it with **Code → Download ZIP** on the GitHub page, or clone it:
+
+```bash
+git clone https://github.com/divyeshdixit/c-from-inside-out.git
+cd c-from-inside-out
+```
+
 Every listing in the book is here, organised by chapter and named after its listing number, so
 **Listing 9.2** in the book is `chapter-09/listing_9_2.c`. The canteen project files keep the names
 the book uses (`canteen_v1.c` … `canteen_v15.c`, then the multi-file projects in Chapters 16–18).
@@ -92,7 +103,7 @@ exactly as the book describes. Diagnose them before you look at the book's findi
 |---|---|---|---|
 | 3.1 | Quotient (/) and Remainder (%) Always Satisfy (a / b) * b + (a % b) == a | [`chapter-03/listing_3_1.c`](chapter-03/listing_3_1.c) | Program |
 | 3.2 | Fixing Premature Integer Division Truncation | [`chapter-03/snippets/listing_3_2.c`](chapter-03/snippets/listing_3_2.c) | Snippet |
-| 3.3 | canteen_v3.c (Zero Vanishing Rupees!) | [`chapter-03/canteen_v3.c`](chapter-03/canteen_v3.c) | Program |
+| 3.3 | canteen_v3.c (Zero Vanishing Rupees) | [`chapter-03/canteen_v3.c`](chapter-03/canteen_v3.c) | Program |
 
 ### Chapter 4 — Talking to the Outside World
 
@@ -130,7 +141,7 @@ exactly as the book describes. Diagnose them before you look at the book's findi
 |---|---|---|---|
 | 7.1 | Suspect A: Refuses to Compile | [`chapter-07/labs/listing_7_1.c`](chapter-07/labs/listing_7_1.c) | Debugging lab |
 | 7.2 | Suspect B: Compiles Cleanly, Crashes on Zero Input | [`chapter-07/labs/listing_7_2.c`](chapter-07/labs/listing_7_2.c) | Debugging lab |
-| 7.3 | Suspect C: Expected Rs 30.00, Actually Prints Rs 0.00! | [`chapter-07/labs/listing_7_3.c`](chapter-07/labs/listing_7_3.c) | Debugging lab |
+| 7.3 | Suspect C: Expected Rs 30.00, Actually Prints Rs 0.00 | [`chapter-07/labs/listing_7_3.c`](chapter-07/labs/listing_7_3.c) | Debugging lab |
 | 7.4 | Defective Billing Application (Investigate Before Repairing) | [`chapter-07/labs/canteen_v7_buggy.c`](chapter-07/labs/canteen_v7_buggy.c) | Debugging lab |
 | 7.5 | Repaired canteen_v7.c with Guards and Assertions | [`chapter-07/canteen_v7.c`](chapter-07/canteen_v7.c) | Program |
 
@@ -217,7 +228,7 @@ exactly as the book describes. Diagnose them before you look at the book's findi
 |---|---|---|---|
 | 16.1 | Every .h File Must Be Wrapped in #ifndef / #define / #endif | [`chapter-16/canteen_v16/menu.h`](chapter-16/canteen_v16/menu.h) | Project file |
 | 16.2 | Internal Linkage Keeps Private Helpers Encapsulated Inside menu.c | [`chapter-16/snippets/listing_16_2.c`](chapter-16/snippets/listing_16_2.c) | Snippet |
-| 16.3 | Complete C17 Makefile (Remember: Recipe Lines MUST Start with a Real TAB!) | [`chapter-16/canteen_v16/Makefile`](chapter-16/canteen_v16/Makefile) | Project file |
+| 16.3 | Complete C17 Makefile (Remember: Recipe Lines Must Start with a Real Tab) | [`chapter-16/canteen_v16/Makefile`](chapter-16/canteen_v16/Makefile) | Project file |
 | 16.4 | Debugging Laboratory: Repair Include Guard, Header Definition, and Missing Link File | [`chapter-16/labs/listing_16_4_menu.h`](chapter-16/labs/listing_16_4_menu.h) | Debugging lab |
 | 16.5 | menu.c (Paired with menu.h from Listing 16.1) | [`chapter-16/canteen_v16/menu.c`](chapter-16/canteen_v16/menu.c) | Project file |
 | 16.6 | storage.h | [`chapter-16/canteen_v16/storage.h`](chapter-16/canteen_v16/storage.h) | Project file |

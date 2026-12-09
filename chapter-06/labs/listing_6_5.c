@@ -4,10 +4,10 @@
 
 int main(void)
 {
-    int total_paise;                                /* Defect 1: Uninitialized! */
+    int total_paise;
     int big_orders = 0;
 
-    for (int i = 0; i <= 4; i = i + 1); {           /* Defect 2 & 3: <= 4 and ; */
+    for (int i = 0; i <= 4; i = i + 1); {
         int bill = read_int("Order total (paise): ");
         total_paise = total_paise + bill;
         if (bill >= 1500) {

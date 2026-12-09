@@ -1,4 +1,4 @@
-/* DEFECTIVE canteen_v7_buggy.c — Four Planted Defects */
+/* DEFECTIVE canteen_v7_buggy.c - Four Planted Defects */
 #include <stdio.h>
 #include "canteen_io.h"
 
@@ -13,19 +13,19 @@ int main(void)
         int subtotal = read_int("Order subtotal (paise): ");
 
         int discount = 0;
-        if (subtotal > 10000) {                 /* Bug 1: Boundary off-by-one (> vs >=) */
-            discount = (subtotal * 10) / 100;
+        if (subtotal > 10000) {
+            discount = subtotal / 10;   /* 10% off; dividing cannot overflow */
         }
 
-        int payable = subtotal + discount;      /* Bug 2: Adds discount instead of subtracting! */
-        daily_revenue = payable;                /* Bug 3: Overwrites instead of accumulating! */
+        int payable = subtotal + discount;
+        daily_revenue = payable;
 
         printf("Order #%d Payable: Rs %d.%02d\n",
                orders_served, payable / 100, payable % 100);
         more = read_int("Another order? (1=Yes, 0=Close): ");
     }
 
-    int avg = daily_revenue / orders_served;    /* Bug 4: Divide-by-zero crash on 0 orders! */
+    int avg = daily_revenue / orders_served;
     printf("Average Bill: Rs %d.%02d\n", avg / 100, avg % 100);
     return 0;
 }

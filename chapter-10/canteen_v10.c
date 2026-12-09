@@ -1,4 +1,4 @@
-/* canteen_v10.c — Milestone 10: Pointer-Driven Live Price-Board Updater */
+/* canteen_v10.c - Milestone 10: Pointer-Driven Live Price-Board Updater */
 #include <stdio.h>
 #include "canteen_io.h"
 
@@ -29,7 +29,7 @@ int main(void)
     } else if (choice == 3) {
         selected_price = &dosa_paise;
     } else {
-        printf("Unknown item code—no target selected.\n");
+        printf("Unknown item code: no target selected.\n");
     }
 
     /* Safe NULL check before any dereference */

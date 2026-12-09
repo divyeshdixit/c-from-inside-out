@@ -1,4 +1,4 @@
-/* canteen_v11.c — Milestone 11: Reaching Across Function Boundaries */
+/* canteen_v11.c - Milestone 11: Reaching Across Function Boundaries */
 #include <stdio.h>
 #include <assert.h>
 #include "canteen_io.h"

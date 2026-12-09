@@ -1,6 +1,6 @@
 typedef struct {
     char name[32];
-    int  price_paise;   /* Exact integer paise — never float! */
+    int  price_paise;   /* Exact integer paise - never float! */
     int  stock;
 } MenuItem;
 

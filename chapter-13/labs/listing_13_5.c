@@ -1,15 +1,15 @@
-/* KABIR'S DEFECTIVE STRUCT PROGRAM — Spot All Three Defects */
+/* KABIR'S DEFECTIVE STRUCT PROGRAM - Spot All Three Defects */
 #include <stdio.h>
 
 typedef struct {
     char name[32];
     int  price_paise;
     int  stock;
-} MenuItem                                       /* Defect 1: Missing semicolon! */
+} MenuItem
 
-void discount_item(MenuItem item)                /* Defect 2: Passed by value! */
+void discount_item(MenuItem item)
 {
-    item->price_paise = item->price_paise - 200; /* Defect 3: Used -> on non-pointer! */
+    item->price_paise = item->price_paise - 200;
 }
 
 int main(void)

@@ -1,4 +1,4 @@
-/* main.c — Canteen Pro v18.0: Complete Modular CLI Application */
+/* main.c - Canteen Pro v18.0: Complete Modular CLI Application */
 #include <stdio.h>
 #include <string.h>
 #include <assert.h>
@@ -65,7 +65,7 @@ int main(int argc, char *argv[])
     }
 
     printf("====================================================\n");
-    printf("   CANTEEN PRO v18.0 — COMPLETE C17 CAPSTONE        \n");
+    printf("   CANTEEN PRO v18.0 - COMPLETE C17 CAPSTONE        \n");
     printf("   Menu File: %-16s | Sales: %s\n", menu_file, sales_file);
     printf("====================================================\n");
 

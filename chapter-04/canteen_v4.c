@@ -1,4 +1,4 @@
-/* canteen_v4.c — Milestone 4: Interactive Canteen Billing Calculator */
+/* canteen_v4.c - Milestone 4: Interactive Canteen Billing Calculator */
 #include <stdio.h>
 #include "canteen_io.h"
 

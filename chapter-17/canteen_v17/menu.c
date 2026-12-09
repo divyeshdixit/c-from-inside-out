@@ -1,10 +1,10 @@
-/* menu.c — Implementation of DynamicMenu (heap-backed) */
+/* menu.c - Implementation of DynamicMenu (heap-backed) */
 #include "menu.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-/* Private helper: internal linkage — visible ONLY inside menu.c */
+/* Private helper: internal linkage - visible ONLY inside menu.c */
 static int menu_grow(DynamicMenu *m)
 {
     int new_cap = m->capacity * 2;

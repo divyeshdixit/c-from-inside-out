@@ -1,4 +1,4 @@
-/* test_menu.c — Milestone 17: Automated Unit Tests for menu.c & storage.c */
+/* test_menu.c - Milestone 17: Automated Unit Tests for menu.c & storage.c */
 #include <stdio.h>
 #include <string.h>
 #include <assert.h>

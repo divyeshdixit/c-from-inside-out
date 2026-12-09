@@ -1,4 +1,4 @@
-/* canteen_v5.c — Milestone 5: Input Validation & Tiered Discount Eligibility */
+/* canteen_v5.c - Milestone 5: Input Validation & Tiered Discount Eligibility */
 #include <stdio.h>
 #include <stdbool.h>
 #include "canteen_io.h"

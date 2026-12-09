@@ -1,4 +1,4 @@
-/* canteen_v1.c — Milestone 1: Formatted Canteen Menu Board */
+/* canteen_v1.c - Milestone 1: Formatted Canteen Menu Board */
 #include <stdio.h>
 
 int main(void)

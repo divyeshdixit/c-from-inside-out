@@ -1,4 +1,4 @@
-/* test_suite.c — Canteen Pro v18.0 Complete Automated Test Suite */
+/* test_suite.c - Canteen Pro v18.0 Complete Automated Test Suite */
 #include <stdio.h>
 #include <string.h>
 #include <limits.h>

@@ -1,4 +1,4 @@
-/* main.c — Milestone 16: Modular Multi-File Canteen Application */
+/* main.c - Milestone 16: Modular Multi-File Canteen Application */
 #include <stdio.h>
 #include <string.h>
 #include <assert.h>

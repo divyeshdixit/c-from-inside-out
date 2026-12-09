@@ -84,6 +84,7 @@ int main(void)
         }
     }
 
+    /* Final save on exit: a safety net, even though every change was saved already. */
     menu_save_file(&menu, MENU_FILE);
     menu_destroy(&menu);
     printf("Saved and exited cleanly.\n");

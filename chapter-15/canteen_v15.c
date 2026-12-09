@@ -54,6 +54,7 @@ int menu_init(DynamicMenu *m, int initial_cap)
 int menu_add(DynamicMenu *m, const char *name, int price_paise, int stock)
 {
     if (m == NULL || name == NULL || strlen(name) == 0 ||
+        strchr(name, ',') != NULL ||      /* a comma would break the CSV file */
         price_paise <= 0 || stock < 0) {
         return 0;
     }
@@ -124,7 +125,7 @@ int menu_load_file(DynamicMenu *m, const char *filename)
     }
     FILE *fp = fopen(filename, "r");
     if (fp == NULL) {
-        return 0;   /* File does not exist yet-caller can seed defaults */
+        return 0;   /* File does not exist yet; caller can seed defaults */
     }
     char line[128];
     while (fgets(line, sizeof(line), fp) != NULL) {
@@ -220,6 +221,7 @@ int main(void)
         }
     }
 
+    /* Final save on exit: a safety net, even though every change was saved already. */
     menu_save_file(&menu, MENU_FILE);
     menu_destroy(&menu);
     printf("Menu saved to %s and heap freed cleanly. See you tomorrow!\n", MENU_FILE);

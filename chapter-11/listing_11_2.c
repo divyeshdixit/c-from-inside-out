@@ -3,7 +3,8 @@
 /* Returns 1 on success, 0 if inputs or output pointers are invalid */
 int split_bill(int total_paise, int friends, int *out_share, int *out_leftover)
 {
-    if (friends <= 0 || out_share == NULL || out_leftover == NULL) {
+    if (total_paise < 0 || friends <= 0 ||
+        out_share == NULL || out_leftover == NULL) {
         return 0;
     }
     *out_share    = total_paise / friends;

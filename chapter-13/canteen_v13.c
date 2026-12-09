@@ -114,7 +114,7 @@ int main(void)
     printf("   CANTEEN BILLING SYSTEM v13.0 (STRUCTS)   \n");
     printf("============================================\n");
 
-    /* Promote Masala Dosa to slot 0-name, price, and stock move together! */
+    /* Promote Masala Dosa to slot 0: name, price, and stock move together! */
     swap_items(&menu[0], &menu[3]);
     print_menu(menu, MENU_COUNT);
 

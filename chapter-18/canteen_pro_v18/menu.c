@@ -41,6 +41,7 @@ int menu_init(DynamicMenu *m, int initial_cap)
 int menu_add(DynamicMenu *m, const char *name, int price_paise, int stock)
 {
     if (m == NULL || name == NULL || strlen(name) == 0 ||
+        strchr(name, ',') != NULL ||      /* a comma would break the CSV file */
         price_paise <= 0 || stock < 0) {
         return 0;
     }

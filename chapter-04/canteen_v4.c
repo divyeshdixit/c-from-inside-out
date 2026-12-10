@@ -22,8 +22,10 @@ int main(void)
     int leftover     = grand_total % friends;
 
     printf("\n----------- ITEMIZED RECEIPT -----------\n");
-    printf("Chai   (%2d) : Rs %4d.%02d\n", chai_qty,   chai_total / 100,   chai_total % 100);
-    printf("Samosa (%2d) : Rs %4d.%02d\n", samosa_qty, samosa_total / 100, samosa_total % 100);
+    printf("Chai   (%2d) : Rs %4d.%02d\n",
+           chai_qty, chai_total / 100, chai_total % 100);
+    printf("Samosa (%2d) : Rs %4d.%02d\n",
+           samosa_qty, samosa_total / 100, samosa_total % 100);
     printf("----------------------------------------\n");
     printf("GRAND TOTAL : Rs %4d.%02d\n", grand_total / 100, grand_total % 100);
     printf("Each pays   : Rs %4d.%02d  (Leftover: %d paise)\n",

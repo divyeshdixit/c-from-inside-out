@@ -46,8 +46,10 @@ int main(void)
 
     printf("\n=========== END-OF-DAY SUMMARY ===========\n");
     printf("Total Orders Served : %d\n", total_orders);
-    printf("Total Daily Revenue : Rs %4d.%02d\n", daily_revenue / 100, daily_revenue % 100);
-    printf("Largest Single Bill : Rs %4d.%02d\n", largest_bill / 100,  largest_bill % 100);
+    printf("Total Daily Revenue : Rs %4d.%02d\n",
+           daily_revenue / 100, daily_revenue % 100);
+    printf("Largest Single Bill : Rs %4d.%02d\n",
+           largest_bill / 100, largest_bill % 100);
     printf("==========================================\n");
     return 0;
 }

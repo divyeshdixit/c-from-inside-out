@@ -69,6 +69,10 @@ int main(void)
             if (strlen(customer) == 0) {
                 snprintf(customer, sizeof(customer), "%s", "Guest");
             }
+            if (strchr(customer, ',') != NULL) {   /* commas break the CSV file */
+                printf("  Order rejected: customer name cannot contain a comma.\n");
+                continue;
+            }
             int code = read_int("  Item code:     ");
             int qty  = read_int("  Quantity:      ");
 

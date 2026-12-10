@@ -107,6 +107,10 @@ int main(int argc, char *argv[])
             if (strlen(customer) == 0) {
                 snprintf(customer, sizeof(customer), "%s", "Guest");
             }
+            if (strchr(customer, ',') != NULL) {   /* commas break the CSV file */
+                printf("  Order rejected: customer name cannot contain a comma.\n");
+                continue;
+            }
             int code = read_int("  Item code:     ");
             int qty  = read_int("  Quantity:      ");
 
@@ -132,7 +136,8 @@ int main(int argc, char *argv[])
             printf(" | Payable: "); print_rupees(bill.payable_paise);
             printf("\n");
 
-            if (!log_sale_file(sales_file, customer, it->name, qty, bill.payable_paise)) {
+            if (!log_sale_file(sales_file, customer, it->name, qty,
+                               bill.payable_paise)) {
                 printf("  Warning: Could not write to %s!\n", sales_file);
             }
             if (!menu_save_file(&menu, menu_file)) {

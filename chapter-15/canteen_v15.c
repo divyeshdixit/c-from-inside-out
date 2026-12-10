@@ -213,10 +213,15 @@ int main(void)
             if (strlen(customer) == 0) {
                 snprintf(customer, sizeof(customer), "%s", "Guest");
             }
+            if (strchr(customer, ',') != NULL) {   /* commas break the CSV file */
+                printf("  Order rejected: customer name cannot contain a comma.\n");
+                continue;
+            }
             int code = read_int("  Item code:     ");
             int qty  = read_int("  Quantity:      ");
 
-            if (code < 0 || code >= menu.count || qty <= 0 || qty > menu.items[code].stock) {
+            if (code < 0 || code >= menu.count || qty <= 0 ||
+                qty > menu.items[code].stock) {
                 printf("  Order rejected: invalid code, quantity, or stock.\n");
             } else {
                 MenuItem *it = &menu.items[code];

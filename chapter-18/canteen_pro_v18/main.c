@@ -10,10 +10,19 @@
 static void read_line(const char *prompt, char *out_buf, size_t buf_size)
 {
     printf("%s", prompt);
-    if (fgets(out_buf, (int)buf_size, stdin) != NULL) {
-        out_buf[strcspn(out_buf, "\n")] = '\0';
-    } else if (buf_size > 0) {
-        out_buf[0] = '\0';
+    if (fgets(out_buf, (int)buf_size, stdin) == NULL) {
+        if (buf_size > 0) {
+            out_buf[0] = '\0';
+        }
+        return;
+    }
+    size_t len = strcspn(out_buf, "\n");
+    if (out_buf[len] == '\n') {
+        out_buf[len] = '\0';                /* Whole line fitted: strip '\n' */
+    } else {
+        int ch;                              /* Line too long: discard the rest */
+        while ((ch = getchar()) != '\n' && ch != EOF) {
+        }
     }
 }
 
@@ -73,11 +82,17 @@ int main(int argc, char *argv[])
         printf("[Loaded %d menu items from %s]\n", menu.count, menu_file);
     } else {
         printf("[Seeding default menu into %s]\n", menu_file);
-        menu_add(&menu, "Chai",        1250, 30);
-        menu_add(&menu, "Samosa",      1500, 20);
-        menu_add(&menu, "Vada Pav",    2500, 15);
-        menu_add(&menu, "Masala Dosa", 3500, 10);
-        menu_save_file(&menu, menu_file);
+        if (!menu_add(&menu, "Chai",        1250, 30) ||
+            !menu_add(&menu, "Samosa",      1500, 20) ||
+            !menu_add(&menu, "Vada Pav",    2500, 15) ||
+            !menu_add(&menu, "Masala Dosa", 3500, 10)) {
+            printf("Fatal error: Could not create the default menu.\n");
+            menu_destroy(&menu);
+            return 1;
+        }
+        if (!menu_save_file(&menu, menu_file)) {
+            printf("Warning: Could not save %s.\n", menu_file);
+        }
     }
 
     int running = 1;
@@ -112,21 +127,28 @@ int main(int argc, char *argv[])
             it->stock = it->stock - qty;
             assert(it->stock >= 0);
 
-            log_sale_file(sales_file, customer, it->name, qty, bill.payable_paise);
-            menu_save_file(&menu, menu_file);
-
             printf("  Subtotal: "); print_rupees(bill.subtotal_paise);
             printf(" | Discount: "); print_rupees(bill.discount_paise);
             printf(" | Payable: "); print_rupees(bill.payable_paise);
             printf("\n");
+
+            if (!log_sale_file(sales_file, customer, it->name, qty, bill.payable_paise)) {
+                printf("  Warning: Could not write to %s!\n", sales_file);
+            }
+            if (!menu_save_file(&menu, menu_file)) {
+                printf("  Warning: Could not save %s!\n", menu_file);
+            }
         } else if (choice == 2) {
             char name[32];
             read_line("  New snack name (no commas): ", name, sizeof(name));
             int price = read_int("  Price in paise (e.g. 2000): ");
             int stock = read_int("  Initial stock:              ");
-            if (menu_add(&menu, name, price, stock)) {
-                menu_save_file(&menu, menu_file);
+            if (!menu_add(&menu, name, price, stock)) {
+                printf("  Could not add snack (check name, price, stock).\n");
+            } else if (menu_save_file(&menu, menu_file)) {
                 printf("  Added and saved '%s'!\n", name);
+            } else {
+                printf("  Added '%s', but could not save %s!\n", name, menu_file);
             }
         } else if (choice == 3) {
             int orders = 0, total = 0;
@@ -141,8 +163,12 @@ int main(int argc, char *argv[])
         }
     }
 
-    menu_save_file(&menu, menu_file);
+    int saved = menu_save_file(&menu, menu_file);
     menu_destroy(&menu);
+    if (!saved) {
+        printf("Warning: Could not save %s!\n", menu_file);
+        return 1;
+    }
     printf("All data saved and heap memory freed cleanly. Goodbye!\n");
     return 0;
 }

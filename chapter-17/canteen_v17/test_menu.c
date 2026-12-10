@@ -1,6 +1,8 @@
 /* test_menu.c - Milestone 17: Automated Unit Tests for menu.c & storage.c */
 #include <stdio.h>
 #include <string.h>
+/* Tests must always run with assertions enabled. */
+#undef NDEBUG
 #include <assert.h>
 #include "menu.h"
 #include "storage.h"

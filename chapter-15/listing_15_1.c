@@ -11,8 +11,15 @@ int main(void)
 
     fprintf(fp, "Day Summary: Rs 1450.00\n");
 
-    fclose(fp);
+    int ok = !ferror(fp);           /* Did the write succeed? */
+    if (fclose(fp) != 0) {          /* Closing flushes the buffer and can fail */
+        ok = 0;
+    }
     fp = NULL;
+    if (!ok) {
+        printf("Error: Could not write sales.txt.\n");
+        return 1;
+    }
     printf("Sale logged safely to sales.txt.\n");
     return 0;
 }

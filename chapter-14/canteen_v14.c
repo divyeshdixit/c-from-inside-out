@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <limits.h>
 #include <assert.h>
 #include "canteen_io.h"
 
@@ -26,10 +27,19 @@ void print_rupees(int paise)
 void read_line(const char *prompt, char *out_buf, size_t buf_size)
 {
     printf("%s", prompt);
-    if (fgets(out_buf, (int)buf_size, stdin) != NULL) {
-        out_buf[strcspn(out_buf, "\n")] = '\0';
-    } else if (buf_size > 0) {
-        out_buf[0] = '\0';
+    if (fgets(out_buf, (int)buf_size, stdin) == NULL) {
+        if (buf_size > 0) {
+            out_buf[0] = '\0';
+        }
+        return;
+    }
+    size_t len = strcspn(out_buf, "\n");
+    if (out_buf[len] == '\n') {
+        out_buf[len] = '\0';                /* Whole line fitted: strip '\n' */
+    } else {
+        int ch;                              /* Line too long: discard the rest */
+        while ((ch = getchar()) != '\n' && ch != EOF) {
+        }
     }
 }
 
@@ -57,6 +67,9 @@ int menu_add(DynamicMenu *m, const char *name, int price_paise, int stock)
         return 0;
     }
     if (m->count == m->capacity) {
+        if (m->capacity > INT_MAX / 2) {
+            return 0;   /* Doubling would overflow int */
+        }
         int new_cap = m->capacity * 2;
         MenuItem *tmp = realloc(m->items, (size_t)new_cap * sizeof(MenuItem));
         if (tmp == NULL) {

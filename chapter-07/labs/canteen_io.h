@@ -3,7 +3,8 @@
 #define CANTEEN_IO_H
 
 #include <stdio.h>
-#include <stdlib.h>   /* strtol */
+#include <stdlib.h>   /* strtol, exit */
+#include <string.h>   /* strchr */
 #include <limits.h>   /* INT_MIN, INT_MAX */
 #include <errno.h>    /* errno, ERANGE */
 
@@ -13,7 +14,17 @@ static int read_int(const char *prompt)
     for (;;) {
         printf("%s", prompt);
         if (fgets(buf, sizeof(buf), stdin) == NULL) {
-            return 0;                       /* Clean exit on EOF */
+            printf("\nInput closed - exiting.\n");
+            exit(0);                        /* End of input: nothing left to read */
+        }
+
+        /* Line longer than buf: throw the rest away and ask again */
+        if (strchr(buf, '\n') == NULL && !feof(stdin)) {
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF) {
+            }
+            printf("Invalid number. Please enter digits only.\n");
+            continue;
         }
 
         char *endptr = NULL;

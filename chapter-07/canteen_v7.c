@@ -21,7 +21,7 @@ int main(void)
             orders_served = orders_served + 1;
             int discount = 0;
             if (subtotal >= 10000) {
-                discount = (subtotal * 10) / 100;
+                discount = subtotal / 10;   /* 10% off; dividing cannot overflow */
             }
 
             int payable = subtotal - discount;

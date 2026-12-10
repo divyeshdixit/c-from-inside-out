@@ -17,8 +17,11 @@ int menu_save_file(const DynamicMenu *m, const char *filename)
                 m->items[i].price_paise,
                 m->items[i].stock);
     }
-    fclose(fp);
-    return 1;
+    int ok = !ferror(fp);           /* Did every fprintf succeed? */
+    if (fclose(fp) != 0) {          /* fclose flushes the buffer; it can fail too */
+        ok = 0;
+    }
+    return ok;
 }
 
 int menu_load_file(DynamicMenu *m, const char *filename)
@@ -54,6 +57,9 @@ int log_sale_file(const char *filename, const char *customer,
         return 0;
     }
     fprintf(fp, "%s,%s,%d,%d\n", customer, item_name, qty, payable_paise);
-    fclose(fp);
-    return 1;
+    int ok = !ferror(fp);
+    if (fclose(fp) != 0) {
+        ok = 0;
+    }
+    return ok;
 }

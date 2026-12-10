@@ -3,10 +3,14 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <limits.h>
 
 /* Private helper: internal linkage - visible ONLY inside menu.c */
 static int menu_grow(DynamicMenu *m)
 {
+    if (m->capacity > INT_MAX / 2) {
+        return 0;               /* Doubling would overflow int */
+    }
     int new_cap = m->capacity * 2;
     MenuItem *tmp = realloc(m->items, (size_t)new_cap * sizeof(MenuItem));
     if (tmp == NULL) {

@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <limits.h>
 #include <assert.h>
 #include "canteen_io.h"
 
@@ -28,10 +29,19 @@ void print_rupees(int paise)
 void read_line(const char *prompt, char *out_buf, size_t buf_size)
 {
     printf("%s", prompt);
-    if (fgets(out_buf, (int)buf_size, stdin) != NULL) {
-        out_buf[strcspn(out_buf, "\n")] = '\0';
-    } else if (buf_size > 0) {
-        out_buf[0] = '\0';
+    if (fgets(out_buf, (int)buf_size, stdin) == NULL) {
+        if (buf_size > 0) {
+            out_buf[0] = '\0';
+        }
+        return;
+    }
+    size_t len = strcspn(out_buf, "\n");
+    if (out_buf[len] == '\n') {
+        out_buf[len] = '\0';                /* Whole line fitted: strip '\n' */
+    } else {
+        int ch;                              /* Line too long: discard the rest */
+        while ((ch = getchar()) != '\n' && ch != EOF) {
+        }
     }
 }
 
@@ -59,6 +69,9 @@ int menu_add(DynamicMenu *m, const char *name, int price_paise, int stock)
         return 0;
     }
     if (m->count == m->capacity) {
+        if (m->capacity > INT_MAX / 2) {
+            return 0;   /* Doubling would overflow int */
+        }
         int new_cap = m->capacity * 2;
         MenuItem *tmp = realloc(m->items, (size_t)new_cap * sizeof(MenuItem));
         if (tmp == NULL) {
@@ -113,8 +126,11 @@ int menu_save_file(const DynamicMenu *m, const char *filename)
                 m->items[i].price_paise,
                 m->items[i].stock);
     }
-    fclose(fp);
-    return 1;
+    int ok = !ferror(fp);           /* Did every fprintf succeed? */
+    if (fclose(fp) != 0) {          /* fclose flushes the buffer; it can fail too */
+        ok = 0;
+    }
+    return ok;
 }
 
 /* Loads menu from disk using "r"; skips blank or malformed lines safely */
@@ -149,8 +165,11 @@ int log_sale_file(const char *filename, const char *customer,
         return 0;
     }
     fprintf(fp, "%s,%s,%d,%d\n", customer, item_name, qty, payable_paise);
-    fclose(fp);
-    return 1;
+    int ok = !ferror(fp);
+    if (fclose(fp) != 0) {
+        ok = 0;
+    }
+    return ok;
 }
 
 int main(void)
@@ -169,11 +188,17 @@ int main(void)
         printf("[Loaded %d menu items from %s]\n", menu.count, MENU_FILE);
     } else {
         printf("[No existing %s found; seeding default menu]\n", MENU_FILE);
-        menu_add(&menu, "Chai",        1250, 30);
-        menu_add(&menu, "Samosa",      1500, 20);
-        menu_add(&menu, "Vada Pav",    2500, 15);
-        menu_add(&menu, "Masala Dosa", 3500, 10);
-        menu_save_file(&menu, MENU_FILE);
+        if (!menu_add(&menu, "Chai",        1250, 30) ||
+            !menu_add(&menu, "Samosa",      1500, 20) ||
+            !menu_add(&menu, "Vada Pav",    2500, 15) ||
+            !menu_add(&menu, "Masala Dosa", 3500, 10)) {
+            printf("Fatal error: Could not create the default menu.\n");
+            menu_destroy(&menu);
+            return 1;
+        }
+        if (!menu_save_file(&menu, MENU_FILE)) {
+            printf("Warning: Could not save %s.\n", MENU_FILE);
+        }
     }
 
     int running = 1;
@@ -202,19 +227,24 @@ int main(void)
                 if (log_sale_file(SALES_FILE, customer, it->name, qty, payable)) {
                     printf("  Billed "); print_rupees(payable);
                     printf(" and logged to %s!\n", SALES_FILE);
+                } else {
+                    printf("  Warning: Could not write to %s!\n", SALES_FILE);
                 }
-                menu_save_file(&menu, MENU_FILE);
+                if (!menu_save_file(&menu, MENU_FILE)) {
+                    printf("  Warning: Could not save %s!\n", MENU_FILE);
+                }
             }
         } else if (choice == 2) {
             char name[32];
             read_line("  New snack name (no commas): ", name, sizeof(name));
             int price = read_int("  Price in paise (e.g. 2000): ");
             int stock = read_int("  Initial stock:              ");
-            if (menu_add(&menu, name, price, stock)) {
-                menu_save_file(&menu, MENU_FILE);
+            if (!menu_add(&menu, name, price, stock)) {
+                printf("  Could not add snack (check name, price, stock).\n");
+            } else if (menu_save_file(&menu, MENU_FILE)) {
                 printf("  Saved '%s' permanently to %s!\n", name, MENU_FILE);
             } else {
-                printf("  Could not add snack (check name, price, stock).\n");
+                printf("  Added '%s', but could not save %s!\n", name, MENU_FILE);
             }
         } else if (choice == 0) {
             running = 0;
@@ -222,8 +252,12 @@ int main(void)
     }
 
     /* Final save on exit: a safety net, even though every change was saved already. */
-    menu_save_file(&menu, MENU_FILE);
+    int saved = menu_save_file(&menu, MENU_FILE);
     menu_destroy(&menu);
+    if (!saved) {
+        printf("Warning: Could not save %s!\n", MENU_FILE);
+        return 1;
+    }
     printf("Menu saved to %s and heap freed cleanly. See you tomorrow!\n", MENU_FILE);
     return 0;
 }
